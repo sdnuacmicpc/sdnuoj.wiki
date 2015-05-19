@@ -7,7 +7,7 @@ Web.Config文件需要配置以下三部分的内容：
 3. [日志记录参数](#3-日志记录参数)
 
 ### 1. 程序的运行参数
-程序的运行参数位于<appSettings></appSettings>中，一定需要修改的有：
+程序的运行参数位于&lt;appSettings&gt;&lt;/appSettings&gt;中，一定需要修改的有：
 
 1. OnlineJudgeName：Online Judge名称
 2. DomainUrl：Online Judge域名(末尾需要有/)
@@ -55,12 +55,12 @@ _如：0=C=gcc=c=1.0=true|1=C++=g++=cpp=1.0=true）_
 30. SystemAccount：系统账户名（站内信系统邮件发件人）
 
 ### 2. 数据库连接参数
-数据库连接参数在<connectionStrings></connectionStrings>中设置，对于非.NET原生支持的数据库类型，需要现在<system.data></system.data>中的<DbProviderFactories></DbProviderFactories>进行设置，才可使用。
-设置完成后在<dataConfiguration />中设置defaultDatabase属性，将上述设置的连接字符串名称填入即可。
+数据库连接参数在&lt;connectionStrings&gt;&lt;/connectionStrings&gt;中设置，对于非.NET原生支持的数据库类型，需要现在&lt;system.data&gt;&lt;/system.data&gt;中的&lt;DbProviderFactories&gt;&lt;/DbProviderFactories&gt;进行设置，才可使用。
+设置完成后在&lt;dataConfiguration /&gt;中设置defaultDatabase属性，将上述设置的连接字符串名称填入即可。
 各数据库的具体配置和数据库文件（数据库创建脚本）详见/database/目录。
 
 ### 3. 日志记录参数
-SDNUOJ使用[NLog](http://nlog-project.org/)处理系统日志，可以参考[NLog](http://nlog-project.org/)的说明进行配置，相关配置在<nlog></nlog>中，其中SDNUOJ将操作日志与错误日志分为两个不同的Logger，默认不进行存储，可以修改<targets></targets>中的输出设置进行不同方式的记录，将下述内容替换即可：
+SDNUOJ使用[NLog](http://nlog-project.org/)处理系统日志，可以参考[NLog](http://nlog-project.org/)的说明进行配置，相关配置在&lt;nlog&gt;&lt;/nlog&gt;中，其中SDNUOJ将操作日志与错误日志分为两个不同的Logger，默认不进行存储，可以修改&lt;targets&gt;&lt;/targets&gt;中的输出设置进行不同方式的记录，将下述内容替换即可：
 
     <target name="OperationTarget" xsi:type="Null" />
     <target name="ErrorTarget" xsi:type="Null" />
