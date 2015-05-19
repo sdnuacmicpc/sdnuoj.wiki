@@ -55,7 +55,7 @@ _如：0=C=gcc=c=1.0=true|1=C++=g++=cpp=1.0=true）_
 30. SystemAccount：系统账户名（站内信系统邮件发件人）
 
 ### 2. 数据库连接参数
-数据库连接参数在&lt;connectionStrings&gt;&lt;/connectionStrings&gt;中设置，对于非.NET原生支持的数据库类型，需要现在&lt;system.data&gt;&lt;/system.data&gt;中的&lt;DbProviderFactories&gt;&lt;/DbProviderFactories&gt;进行设置，才可使用。
+数据库连接参数在&lt;connectionStrings&gt;&lt;/connectionStrings&gt;中设置，对于非.NET原生支持的数据库类型，需要先在&lt;system.data&gt;&lt;/system.data&gt;中的&lt;DbProviderFactories&gt;&lt;/DbProviderFactories&gt;进行设置，才可使用。
 设置完成后在&lt;dataConfiguration /&gt;中设置defaultDatabase属性，将上述设置的连接字符串名称填入即可。
 各数据库的具体配置和数据库文件（数据库创建脚本）详见/database/目录。
 
