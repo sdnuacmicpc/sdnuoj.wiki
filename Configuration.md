@@ -57,7 +57,7 @@ _如：0=C=gcc=c=1.0=true|1=C++=g++=cpp=1.0=true）_
 ### 2. 数据库连接参数
 数据库连接参数在&lt;connectionStrings&gt;&lt;/connectionStrings&gt;中设置，对于非.NET原生支持的数据库类型，需要先在&lt;system.data&gt;&lt;/system.data&gt;中的&lt;DbProviderFactories&gt;&lt;/DbProviderFactories&gt;进行设置，才可使用。
 设置完成后在&lt;dataConfiguration /&gt;中设置defaultDatabase属性，将上述设置的连接字符串名称填入即可。
-各数据库的具体配置和数据库文件（数据库创建脚本）详见/database/目录。
+各数据库的具体配置和数据库文件（数据库创建脚本）详见[/database/](../tree/master/database)目录。
 
 ### 3. 日志记录参数
 SDNUOJ使用[NLog](http://nlog-project.org/)处理系统日志，可以参考[NLog](http://nlog-project.org/)的说明进行配置，相关配置在&lt;nlog&gt;&lt;/nlog&gt;中，其中SDNUOJ将操作日志与错误日志分为两个不同的Logger，默认不进行存储，可以修改&lt;targets&gt;&lt;/targets&gt;中的输出设置进行不同方式的记录，将下述内容替换即可：
