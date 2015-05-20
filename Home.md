@@ -2,5 +2,5 @@
 
 配置说明
 
-1. [Web.Config配置](Configuration)
+1. [Web.Config配置](WebConfig)
 2. [后台管理说明](Admin)
