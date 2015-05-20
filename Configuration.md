@@ -12,7 +12,7 @@ Web.Config文件需要配置以下三部分的内容：
 1. OnlineJudgeName：Online Judge名称
 2. DomainUrl：Online Judge域名(末尾需要有/)
 3. UploadDirectoryUrl：上传目录Url(相对或绝对，末尾需要有/)
-4. UploadDirectoryPath：上传目录相对路径
+4. UploadDirectoryPath：上传目录绝对或相对路径
 5. ProblemDataPath：题目数据绝对或相对路径
 6. EmailSMTPServer：电子邮件SMTP服务器地址
 7. EmailUsername：电子邮件账户名
