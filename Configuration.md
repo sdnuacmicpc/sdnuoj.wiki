@@ -11,12 +11,13 @@ Web.Config文件需要配置以下三部分的内容：
 
 1. OnlineJudgeName：Online Judge名称
 2. DomainUrl：Online Judge域名(末尾需要有/)
-3. ProblemDataPath：题目数据绝对或相对路径
-4. UploadFilePath：上传目录相对路径
-5. EmailSMTPServer：电子邮件SMTP服务器地址
-6. EmailUsername：电子邮件账户名
-7. EmailPassword：电子邮件账户密码
-8. EmailAddresser：电子邮件显示的发件人显示名
+3. UploadDirectoryUrl：上传目录Url(相对或绝对，末尾需要有/)
+4. UploadDirectoryPath：上传目录相对路径
+5. ProblemDataPath：题目数据绝对或相对路径
+6. EmailSMTPServer：电子邮件SMTP服务器地址
+7. EmailUsername：电子邮件账户名
+8. EmailPassword：电子邮件账户密码
+9. EmailAddresser：电子邮件显示的发件人显示名
 
 除此之外，还可以选择修改以下内容：
 
@@ -57,7 +58,7 @@ _如：0=C=gcc=c=1.0=true|1=C++=g++=cpp=1.0=true）_
 ### 2. 数据库连接参数
 数据库连接参数在&lt;connectionStrings&gt;&lt;/connectionStrings&gt;中设置，对于非.NET原生支持的数据库类型，需要先在&lt;system.data&gt;&lt;/system.data&gt;中的&lt;DbProviderFactories&gt;&lt;/DbProviderFactories&gt;进行设置，才可使用。
 设置完成后在&lt;dataConfiguration /&gt;中设置defaultDatabase属性，将上述设置的连接字符串名称填入即可。
-各数据库的具体配置和数据库文件（数据库创建脚本）详见[/database/](../tree/master/database)目录。
+数据库请从Release包中找到相关数据库文件（或数据库创建脚本）及配置方法。
 
 ### 3. 日志记录参数
 SDNUOJ使用[NLog](http://nlog-project.org/)处理系统日志，可以参考[NLog](http://nlog-project.org/)的说明进行配置，相关配置在&lt;nlog&gt;&lt;/nlog&gt;中，其中SDNUOJ将操作日志与错误日志分为两个不同的Logger，默认不进行存储，可以修改&lt;targets&gt;&lt;/targets&gt;中的输出设置进行不同方式的记录，将下述内容替换即可：
