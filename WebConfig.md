@@ -10,14 +10,15 @@ Web.Config文件需要配置以下三部分的内容：
 程序的运行参数位于&lt;appSettings&gt;&lt;/appSettings&gt;中，一定需要修改的有：
 
 1. OnlineJudgeName：Online Judge名称
-2. DomainUrl：Online Judge域名(末尾需要有/)
-3. UploadDirectoryUrl：上传目录Url(相对或绝对，末尾需要有/)
+2. DomainUrl：Online Judge域名（末尾需要有/）
+3. UploadDirectoryUrl：上传目录Url（相对或绝对，末尾需要有/）
 4. UploadDirectoryPath：上传目录绝对或相对路径
 5. ProblemDataPath：题目数据绝对或相对路径
 6. EmailSMTPServer：电子邮件SMTP服务器地址
 7. EmailUsername：电子邮件账户名
 8. EmailPassword：电子邮件账户密码
 9. EmailAddresser：电子邮件显示的发件人显示名
+10. BaiduTongjiID：百度统计ID（留空为不使用）
 
 除此之外，还可以选择修改以下内容：
 
