@@ -67,34 +67,43 @@ SDNUOJ使用[NLog](http://nlog-project.org/)处理系统日志，可以参考[NL
     <target name="OperationTarget" xsi:type="Null" />
     <target name="ErrorTarget" xsi:type="Null" />
 
-其中操作日志包括三个扩展属性：type、username以及userip，错误日志包括两个扩展属性：controller和action。可以根据自己的需求以不同的方式存储不同的内容，例如如果要将日志记录到文件中，可以编写类似如下的输出方式。
+其中操作日志和错误日志包括下述扩展属性：type、controller、action、username、useragent、userip、url、referer，可以根据自己的需求以不同的方式存储不同的内容，例如如果要将日志记录到文件中，可以编写类似如下的输出方式。
 
-    <target name="OperationTarget" xsi:type="File" fileName="${basedir}/logs/operation/${shortdate}.log" layout="[Time]${newline}${longdate}${newline}[Type]${newline}${event-context:item=type}${newline}[UserName]${newline}${event-context:item=username}${newline}[Message]${newline}${message}${newline}[UserIP]${newline}${event-context:item=userip}${newline}" />
-    <target name="ErrorTarget" xsi:type="File" fileName="${basedir}/logs/error/${shortdate}.log" layout="[Time]${newline}${longdate}${newline}[Type]${newline}${exception:format=type}${newline}[Source]${newline}${event-context:item=controller}.${event-context:item=action}${newline}[Message]${newline}${message}${newline}[StackTrace]${newline}${exception:stacktrace}${newline}" />
+    <target name="OperationTarget" xsi:type="File" fileName="${basedir}/logs/operation/${shortdate}.log" layout="[Time]${newline}${longdate}${newline}[Type]${newline}${event-context:item=type}${newline}[Source]${newline}${event-context:item=controller}.${event-context:item=action}${newline}[Message]${newline}${message}${newline}[UserName]${newline}${event-context:item=username}${newline}[UserAgent]${newline}${event-context:item=useragent}${newline}[UserIP]${newline}${event-context:item=userip}${newline}[RequestUrl]${newline}${event-context:item=url}${newline}[RefererUrl]${newline}${event-context:item=referer}${newline}" />
+    <target name="ErrorTarget" xsi:type="File" fileName="${basedir}/logs/error/${shortdate}.log" layout="[Time]${newline}${longdate}${newline}[Type]${newline}${event-context:item=type}${newline}[Source]${newline}${event-context:item=controller}.${event-context:item=action}${newline}[Message]${newline}${message}${newline}[UserName]${newline}${event-context:item=username}${newline}[UserAgent]${newline}${event-context:item=useragent}${newline}[UserIP]${newline}${event-context:item=userip}${newline}[RequestUrl]${newline}${event-context:item=url}${newline}[RefererUrl]${newline}${event-context:item=referer}${newline}[StackTrace]${newline}${exception:stacktrace}${newline}" />
 
 如果要将日志记录到数据库中，可以编写类似如下的输出方式：
 
     <target name="OperationTarget" xsi:type="Database">
-      <dbProvider>System.Data.SqlClient</dbProvider>
-      <connectionString>Data Source=SERVERADDRESS;Initial Catalog=SDNUOJLOG;Pooling=true;User ID='USERNAME';Password='PASSWORD';</connectionString>
-      <commandText>INSERT INTO SDNUOJLOG_OPERATION ([LOG_TIME],[LOG_LEVEL],[LOG_TYPE],[LOG_MESSAGE],[LOG_USERNAME],[LOG_USERIP]) values(@timestamp,@loglevel,@type,@message,@username,@userip);</commandText>
-      <parameter name="@timestamp" layout="${longdate}" />
-      <parameter name="@loglevel" layout="${level}" />
-      <parameter name="@type" layout="${event-context:item=type}" />
-      <parameter name="@message" layout="${message}" />
-      <parameter name="@username" layout="${event-context:item=username}" />
-      <parameter name="@userip" layout="${event-context:item=userip}" />
+        <dbProvider>System.Data.SqlClient</dbProvider>
+        <connectionString>Data Source=(local);Initial Catalog=SDNUOJLOG;Pooling=true;User ID=oj;Password='iloveeclan';</connectionString>
+        <commandText>INSERT INTO SDNUOJLOG_OPERATION ([LOG_TIME],[LOG_LEVEL],[LOG_TYPE],[LOG_SOURCE],[LOG_MESSAGE],[LOG_USERNAME],[LOG_USERAGENT],[LOG_USERIP],[LOG_REQUESTURL],[LOG_REFERERURL]) values(@timestamp,@loglevel,@logtype,@source,@message,@username,@useragent,@userip,@requesturl,@refererurl);</commandText>
+        <parameter name="@timestamp" layout="${longdate}" />
+        <parameter name="@loglevel" layout="${level}" />
+        <parameter name="@logtype" layout="${event-context:item=type}" />
+        <parameter name="@source" layout="${event-context:item=controller}.${event-context:item=action}" />
+        <parameter name="@message" layout="${message}" />
+        <parameter name="@username" layout="${event-context:item=username}" />
+        <parameter name="@useragent" layout="${event-context:item=useragent}" />
+        <parameter name="@userip" layout="${event-context:item=userip}" />
+        <parameter name="@requesturl" layout="${event-context:item=url}" />
+        <parameter name="@refererurl" layout="${event-context:item=referer}" />
     </target>
     <target name="ErrorTarget" xsi:type="Database">
-      <dbProvider>System.Data.SqlClient</dbProvider>
-      <connectionString>Data Source=SERVERADDRESS;Initial Catalog=SDNUOJLOG;Pooling=true;User ID='USERNAME';Password='PASSWORD';</connectionString>
-      <commandText>INSERT INTO SDNUOJLOG_ERROR ([LOG_TIME],[LOG_LEVEL],[LOG_TYPE],[LOG_SOURCE],[LOG_MESSAGE],[LOG_STACKTRACE]) values(@timestamp,@loglevel,@type,@source,@message,@stacktrace);</commandText>
-      <parameter name="@timestamp" layout="${longdate}" />
-      <parameter name="@loglevel" layout="${level}" />
-      <parameter name="@type" layout="${exception:format=type}" />
-      <parameter name="@source" layout="${event-context:item=controller}.${event-context:item=action}" />
-      <parameter name="@message" layout="${message}" />
-      <parameter name="@stacktrace" layout="${exception:stacktrace}" />
+        <dbProvider>System.Data.SqlClient</dbProvider>
+        <connectionString>Data Source=(local);Initial Catalog=SDNUOJLOG;Pooling=true;User ID=oj;Password='iloveeclan';</connectionString>
+        <commandText>INSERT INTO SDNUOJLOG_ERROR ([LOG_TIME],[LOG_LEVEL],[LOG_TYPE],[LOG_SOURCE],[LOG_MESSAGE],[LOG_STACKTRACE],[LOG_USERNAME],[LOG_USERAGENT],[LOG_USERIP],[LOG_REQUESTURL],[LOG_REFERERURL]) values(@timestamp,@loglevel,@logtype,@source,@message,@stacktrace,@username,@useragent,@userip,@requesturl,@refererurl);</commandText>
+        <parameter name="@timestamp" layout="${longdate}" />
+        <parameter name="@loglevel" layout="${level}" />
+        <parameter name="@logtype" layout="${exception:format=type}" />
+        <parameter name="@source" layout="${event-context:item=controller}.${event-context:item=action}" />
+        <parameter name="@message" layout="${message}" />
+        <parameter name="@stacktrace" layout="${exception:stacktrace}" />
+        <parameter name="@username" layout="${event-context:item=username}" />
+        <parameter name="@useragent" layout="${event-context:item=useragent}" />
+        <parameter name="@userip" layout="${event-context:item=userip}" />
+        <parameter name="@requesturl" layout="${event-context:item=url}" />
+        <parameter name="@refererurl" layout="${event-context:item=referer}" />
     </target>
 
 对应上述设置的SQL Server 2008+数据库创建文件如下：
@@ -170,22 +179,23 @@ SDNUOJ使用[NLog](http://nlog-project.org/)处理系统日志，可以参考[NL
         [LOG_TIME] [datetime2](7) NOT NULL,
         [LOG_LEVEL] [varchar](20) NOT NULL,
         [LOG_TYPE] [varchar](50) NOT NULL,
+        [LOG_SOURCE] [varchar](50) NOT NULL,
         [LOG_MESSAGE] [nvarchar](max) NOT NULL,
         [LOG_USERNAME] [nvarchar](20) NOT NULL,
+        [LOG_USERAGENT] [ntext] NOT NULL,
         [LOG_USERIP] [varchar](40) NOT NULL,
+        [LOG_REQUESTURL] [ntext] NOT NULL,
+        [LOG_REFERERURL] [ntext] NOT NULL,
      CONSTRAINT [PK_SDNUOJLOG_OPERATION] PRIMARY KEY CLUSTERED 
     (
         [LOG_ID] DESC
-    )WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
-    ) ON [PRIMARY]
-    GO
-    SET ANSI_PADDING OFF
-    GO
-    CREATE NONCLUSTERED INDEX [IX_SDNUOJLOG_OPERATION] ON [dbo].[SDNUOJLOG_OPERATION] 
+    )WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY],
+     CONSTRAINT [IX_SDNUOJLOG_OPERATION] UNIQUE NONCLUSTERED 
     (
         [LOG_USERNAME] ASC,
         [LOG_ID] DESC
-    )WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+    )WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+    ) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
     GO
 
     SET ANSI_NULLS ON
@@ -199,11 +209,21 @@ SDNUOJ使用[NLog](http://nlog-project.org/)处理系统日志，可以参考[NL
         [LOG_TIME] [datetime2](7) NOT NULL,
         [LOG_LEVEL] [varchar](20) NOT NULL,
         [LOG_TYPE] [varchar](255) NOT NULL,
-        [LOG_SOURCE] [varchar](32) NOT NULL,
+        [LOG_SOURCE] [varchar](50) NOT NULL,
         [LOG_MESSAGE] [nvarchar](max) NOT NULL,
         [LOG_STACKTRACE] [ntext] NOT NULL,
+        [LOG_USERNAME] [nvarchar](20) NOT NULL,
+        [LOG_USERAGENT] [ntext] NOT NULL,
+        [LOG_USERIP] [varchar](40) NOT NULL,
+        [LOG_REQUESTURL] [ntext] NOT NULL,
+        [LOG_REFERERURL] [ntext] NOT NULL,
      CONSTRAINT [PK_SDNUOJLOG_ERROR] PRIMARY KEY CLUSTERED 
     (
+        [LOG_ID] DESC
+    )WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY],
+     CONSTRAINT [IX_SDNUOJLOG_ERROR] UNIQUE NONCLUSTERED 
+    (
+        [LOG_USERNAME] ASC,
         [LOG_ID] DESC
     )WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
     ) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
